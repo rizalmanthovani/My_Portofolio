@@ -1,0 +1,113 @@
+@keyframes aurora {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 0 1.5rem; /* p-6, sedikit lebih lega di mobile */
+}
+
+.title {
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: 3rem; /* text-5xl */
+  line-height: 1;
+  font-weight: 700;
+  color: white;
+  text-align: center;
+  transition: all 0.3s ease-in-out;
+}
+
+.title:hover {
+  background: linear-gradient(
+    90deg,
+    #00c6ff,
+    #9c4eff,
+    #ff00c1,
+    #00c6ff
+  );
+  background-size: 400% 400%;
+  background-clip: text;
+  -webkit-background-clip: text; /* For Safari */
+  color: transparent;
+  animation: aurora 15s ease infinite;
+  transform: scale(1.05);
+}
+
+.description {
+  margin-top: 1rem; /* mt-4 */
+  font-size: 1.125rem; /* text-lg */
+  line-height: 1.75rem;
+  color: rgb(209 213 219); /* text-gray-300 */
+  text-align: center;
+  transition: all 0.3s ease-in-out;
+}
+
+.description:hover {
+  background: linear-gradient(
+    90deg,
+    #a7f3d0, /* mint */
+    #bae6fd, /* sky */
+    #c4b5fd, /* violet */
+    #a7f3d0
+  );
+  background-size: 400% 400%;
+  background-clip: text;
+  -webkit-background-clip: text; /* For Safari */
+  color: transparent;
+  animation: aurora 15s ease infinite;
+  transform: scale(1.02);
+}
+
+/* Media query untuk browser yang lebih lebar (desktop) */
+@media (min-width: 768px) {
+  .title {
+    font-size: 4.5rem; /* md:text-7xl */  
+  }
+
+  .container {
+    padding: 0 2rem; /* p-8 di desktop */
+  }
+}
+
+/* Media query untuk mobile (lebar layar 768px atau kurang) */
+@media (max-width: 768px) {
+  .title,
+  .title:hover {
+    background: linear-gradient(90deg, #00c6ff, #9c4eff, #ff00c1, #00c6ff);
+    background-size: 400% 400%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: aurora 15s ease infinite;
+    transform: none; /* Hilangkan efek scale di mobile untuk performa lebih baik */
+  }
+
+  .description,
+  .description:hover {
+    background: linear-gradient(
+      90deg,
+      #a7f3d0, /* mint */
+      #bae6fd, /* sky */
+      #c4b5fd, /* violet */
+      #a7f3d0
+    );
+    background-size: 400% 400%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: aurora 15s ease infinite;
+    transform: none; /* Hilangkan efek scale di mobile untuk performa lebih baik */
+  }
+}
